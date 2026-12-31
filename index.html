@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>襯花：花束預覽</title>
+<meta name="description" content="用真花相砌花束，買花前睇下襯埋一齊係點">
+<meta name="theme-color" content="#24483a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <section class="stage" aria-label="花束預覽">
+    <header class="bar">
+      <h1>襯花</h1>
+      <p id="count" aria-live="polite"></p>
+      <button id="undo" class="ghost" type="button">還原</button>
+      <button id="shuffle" class="ghost" type="button">重新排</button>
+      <button id="reset" class="ghost" type="button">清空</button>
+    </header>
+    <div class="canvas-wrap">
+      <canvas id="cv" width="1000" height="1250" tabindex="0" aria-label="花束，可以拖動每枝花"></canvas>
+      <p id="loading">載入緊花相…<br>第一次開要等幾秒</p>
+      <p id="empty" hidden>喺花材度揀返幾枝花，<br>或者試下現成配搭</p>
+    </div>
+    <div id="tools" class="tools" role="toolbar" aria-label="調整揀咗嘅花" hidden>
+      <span id="selName"></span>
+      <button type="button" data-act="small">縮細</button>
+      <button type="button" data-act="big">放大</button>
+      <button type="button" data-act="turn">轉向</button>
+      <button type="button" data-act="front">移前</button>
+      <button type="button" data-act="back">移後</button>
+      <button type="button" data-act="del" class="danger">拎走</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <nav class="tabs" role="tablist" aria-label="功能">
+      <button role="tab" id="t-flowers" aria-controls="p-flowers" aria-selected="true">花材</button>
+      <button role="tab" id="t-match" aria-controls="p-match" aria-selected="false">配色</button>
+      <button role="tab" id="t-wrap" aria-controls="p-wrap" aria-selected="false">包裝</button>
+      <button role="tab" id="t-save" aria-controls="p-save" aria-selected="false">儲存</button>
+    </nav>
+    <div id="p-flowers" class="page" role="tabpanel" aria-labelledby="t-flowers"></div>
+    <div id="p-match" class="page" role="tabpanel" aria-labelledby="t-match" hidden></div>
+    <div id="p-wrap" class="page" role="tabpanel" aria-labelledby="t-wrap" hidden></div>
+    <div id="p-save" class="page" role="tabpanel" aria-labelledby="t-save" hidden></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
