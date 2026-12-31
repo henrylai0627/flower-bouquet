@@ -68,7 +68,7 @@ def load(k,crop=None):
     if k=="astilbe":im=im.rotate(38,expand=True,resample=Image.BICUBIC)
     if k=="ruscus":im=im.transpose(Image.FLIP_TOP_BOTTOM)
     return erode(fit(im,560 if k in TALL else 460))
-TALL={"gladiolus","hyacinth","stock","snap","fern","ivy","wax","eryngium","ammi","astilbe","dusty"}
+TALL={"x-willow","x-olive","x-monstera","x-salal","x-aspidistra","x-tea","x-wheat","x-goldenrod","gladiolus","hyacinth","stock","snap","fern","ivy","wax","eryngium","ammi","astilbe","dusty"}
 # id:(source,crop,(hue centre,width) of petals,gain,{variant:hex or None=original})
 S={
 "rose":("rose",None,None,.85,{"red":"#b3142b","pink":"#f08fae","lilac":None,"white":"#f3ece0","champagne":"#ecc9a4","yellow":"#f4cd4a","orange":"#ee7a3c","burgundy":"#6b1024","hotpink":"#d62f74","blush":"#f6cdd4","coral":"#f0705e","peach":"#f5ae8a","purple":"#7a3f93","blue":"#4a72c4","green":"#c3d19a","latte":"#c9a08a"}),
@@ -118,6 +118,14 @@ S={
 "ivy-green":("ivy",None,None,1,{"green":None}),
 "dusty-silver":("dusty",None,None,1,{"silver":None}),
 "ruscus-green":("ruscus",None,None,1,{"green":None}),
+"willow-silver":("x-willow",None,None,1,{"silver":None}),
+"olive-green":("x-olive",None,None,1,{"green":None}),
+"monstera-green":("x-monstera",None,None,1,{"green":None}),
+"salal-green":("x-salal",None,None,1,{"green":None}),
+"aspidistra-green":("x-aspidistra",None,None,1,{"green":None}),
+"tea-green":("x-tea",None,None,1,{"green":None}),
+"wheat-gold":("x-wheat",None,None,1,{"gold":None}),
+"goldenrod-yellow":("x-goldenrod",None,None,1,{"yellow":None}),
 "anemone":("anemone",None,(28,40),1.3,{"red":None,"white":"#f1eef0","purple":"#7a55b0","pink":"#ec8fb4"}),
 }
 def job(k):

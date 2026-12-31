@@ -52,6 +52,14 @@ const FLOWERS = [
   {id:"fern",name:"高山羊齒",group:"配材",filler:1,h:[430],colors:[["green","綠","#4d9a48","green",1]]},
   {id:"ruscus",name:"假葉樹",group:"配材",filler:1,h:[170,185,200],stack:1,colors:[["green","綠","#6f9f35","green",1]]},
   {id:"ivy",name:"常春藤",group:"配材",filler:1,h:[480],colors:[["green","綠","#5d7a3c","green",1]]},
+  {id:"willow",name:"銀柳",group:"配材",filler:1,h:[690],tall:120,stem:"#4a3428",colors:[["silver","銀灰","#a9a6a4","white",1]]},
+  {id:"olive",name:"橄欖葉",group:"配材",filler:1,h:[380],colors:[["green","灰綠","#7c9a86","green",1]]},
+  {id:"monstera",name:"龜背葉",group:"配材",filler:1,h:[330],base:.72,colors:[["green","綠","#6f9a2e","green",1]]},
+  {id:"salal",name:"沙巴葉",group:"配材",filler:1,h:[300],colors:[["green","綠","#3f8f3f","green",1]]},
+  {id:"aspidistra",name:"一葉蘭",group:"配材",filler:1,h:[430],colors:[["green","綠白間","#55754a","green",1]]},
+  {id:"tea",name:"茶葉",group:"配材",filler:1,h:[230,230],stack:1,colors:[["green","嫩綠","#8bbf2a","green",1]]},
+  {id:"wheat",name:"小麥",group:"配材",filler:1,h:[215,200,190],stem:"#c4a060",colors:[["gold","麥金","#c98f45","yellow",1]]},
+  {id:"goldenrod",name:"一枝黃花",group:"配材",filler:1,h:[430],colors:[["yellow","黃","#d9b93a","yellow",1]]},
   {id:"dusty",name:"銀葉菊",group:"配材",filler:1,h:[330,300,280],colors:[["silver","銀灰","#b9c4b8","green",1]]}
 ];
 const F = Object.fromEntries(FLOWERS.map(f => [f.id, f]));
@@ -65,6 +73,8 @@ const RSTYLES = [["classic","蝴蝶結"],["double","雙層花結"],["long","長�
 const RIBBONS = [["white","白","#f8f5ee"],["champagne","香檳","#dcc19a"],["pink","粉紅","#dd8ba0"],["red","酒紅","#8d1f36"],["green","墨綠","#2f5a45"],["blue","灰藍","#6b8bab"],["black","黑","#26262a"],["gold","金","#c79a3c"],["blush","淺粉","#f0c9cc"],["lilac","粉紫","#b79ad0"],["orange","橙","#dd7a3c"],["navy","藏青","#27385f"],["natural","原麻","#b8935a"],["none","唔要",""]];
 
 const RECIPES = [
+  ["新年銀柳","銀柳、劍蘭、菊花，擺年花啱",{"willow-silver":4,"gladiolus-red":3,"mum-yellow":4,"lily-orange":3,"salal-green":3},"wine","gold",{pmat:"pearl"}],
+  ["橄欖小麥","白玫瑰襯橄欖葉同小麥，自然啲",{"rose-white":5,"lisianthus-champagne":4,"wheat-gold":4,"olive-green":5,"craspedia-yellow":3},"cream","natural",{pmat:"tissue",rmat:"jute"}],
   ["花墟報紙束","劍蘭、百合配英文報紙同麻繩",{"gladiolus-white":3,"lily-pink":3,"stock-purple":3,"gomphrena-purple":4,"fern-green":4},"white","natural",{pmat:"news",rmat:"jute"}],
   ["熱帶島嶼","天堂鳥、紅掌，夠晒搶眼",{"strelitzia-orange":3,"anthurium-red":4,"leucospermum-orange":3,"craspedia-yellow":5,"ruscus-green":4,"fern-green":2},"forest","gold",{pmat:"matte",rmat:"rib"}],
   ["韓系輕紗","淺粉配網紗同雪紗大蝴蝶結",{"rose-blush":5,"lisianthus-white":4,"scabiosa-pink":3,"stock-white":2,"waxflower-pink":3,"dusty-silver":3},"pink","blush",{pmat:"mesh",rmat:"organza",rstyle:"double"}],
@@ -145,7 +155,7 @@ function arrange() {
     L.forEach((it, k) => {
       const t = L.length === 1 ? .28 : k / (L.length - 1), a = (t - .5) * (id === "gypsophila" ? .7 : .8) + sh + (r() - .5) * .08;
       const len = BIND.y - DOME.y + reach * (1.02 - Math.abs(a) * .95) + r() * 30;
-      it.x = BIND.x + Math.sin(a) * len; it.y = BIND.y - Math.cos(a) * len; it.a = (r() - .5) * .16; it.s = .92 + r() * .16; it.flip = r() > .5 ? 1 : 0;
+      const far = Math.min(960, len + (F[id].tall || 0)); it.x = BIND.x + Math.sin(a) * far; it.y = BIND.y - Math.cos(a) * far; it.a = (r() - .5) * .16; it.s = .92 + r() * .16; it.flip = r() > .5 ? 1 : 0;
     });
   }
   // 後面先畫：配材、高位、低位
@@ -268,7 +278,7 @@ function drawFill(g, it) {
   const f = F[it.f], hs = f.h, im = IMG[key(it)], dx = it.x - BIND.x, dy = it.y - BIND.y, ang = Math.atan2(dx, -dy), one = hs.length === 1, st = f.stack, wood = one || st;
   for (let k = 0; k < hs.length; k++) {
     const h = hs[k] * it.s, w = h * im.width / im.height, off = one || st ? 0 : [0, -.1, .1][k], len = Math.hypot(dx, dy) - (st ? k * 105 : one ? 0 : [0, 95, 60][k]);
-    g.save(); g.translate(BIND.x, BIND.y); g.rotate(ang + off); g.strokeStyle = wood ? "#7c8f6a" : "#7f9268"; g.lineWidth = wood ? 5 : 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -len + h * .9); g.stroke();
+    g.save(); g.translate(BIND.x, BIND.y); g.rotate(ang + off); g.strokeStyle = f.stem || (wood ? "#7c8f6a" : "#7f9268"); g.lineWidth = wood ? 5 : 3; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -len + h * (f.base || .9)); g.stroke();
     g.translate(0, -len + h); g.rotate(it.a * (st ? .5 : 1) + off * 2); g.scale((it.flip ? -1 : 1) * (k % 2 ? -1 : 1), 1); g.shadowColor = "#1c241e40"; g.shadowBlur = 8; g.shadowOffsetY = 4;
     g.drawImage(im, -w * (it.f === "eucalyptus" ? .42 : .5), -h, w, h); g.restore();
   }

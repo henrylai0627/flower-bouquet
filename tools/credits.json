@@ -392,5 +392,80 @@
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "page": "https://commons.wikimedia.org/wiki/File%3AFleurs_de_juin_%C3%A0_Compi%C3%A8gne_-_Scabieuse_(Scabiosa).jpg"
+ },
+ "wheat": {
+  "title": "Dried wheat.jpg",
+  "author": "Tiia Monto",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ADried_wheat.jpg"
+ },
+ "salal": {
+  "title": "Gaultheria shallonP2732 v1.JPG",
+  "author": "Doug Murphy",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AGaultheria_shallonP2732_v1.JPG"
+ },
+ "olive": {
+  "title": "Olive Tree Leaves.jpg",
+  "author": "Karl Thomas Moore",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AOlive_Tree_Leaves.jpg"
+ },
+ "aspi": {
+  "title": "Aspidistra elatior01.jpg",
+  "author": "The original uploader was Neoneo at Italian Wikipedia.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAspidistra_elatior01.jpg"
+ },
+ "aspi2": {
+  "title": "Aspidistra-elatior-variegata.jpg",
+  "author": "frau-doktor",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3AAspidistra-elatior-variegata.jpg"
+ },
+ "monstera": {
+  "title": "Feuille Monstera deliciosa.jpg",
+  "author": "Anne Jea.",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3AFeuille_Monstera_deliciosa.jpg"
+ },
+ "willow": {
+  "title": "Salix gracilistyla 3.JPG",
+  "author": "Dalgial",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ASalix_gracilistyla_3.JPG"
+ },
+ "willow2": {
+  "title": "Die schönen Weidenkätzchen im Frühling schmücken jeden Vase.jpg",
+  "author": "Aline pehling",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ADie_sch%C3%B6nen_Weidenk%C3%A4tzchen_im_Fr%C3%BChling_schm%C3%BCcken_jeden_Vase.jpg"
+ },
+ "goldenrod": {
+  "title": "20160826Solidago canadensis1.jpg",
+  "author": "AnRo0002",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File%3A20160826Solidago_canadensis1.jpg"
+ },
+ "goldenrod2": {
+  "title": "Canada goldenrod (54747304617).jpg",
+  "author": "U.S. Fish and Wildlife Service - Midwest Region",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACanada_goldenrod_(54747304617).jpg"
+ },
+ "tealeaf": {
+  "title": "Camellia sinensis 15zz.jpg",
+  "author": "Photo by David J. Stang",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File%3ACamellia_sinensis_15zz.jpg"
  }
 }

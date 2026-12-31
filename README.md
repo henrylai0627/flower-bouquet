@@ -6,6 +6,7 @@
 - `data.js`：自動產生，內嵌晒花材圖片同版權資料，唔好手改
 - `tools/build.py`：由去背相調色，輸出 `tools/img/*.webp`（要原相同 `cut/` 去背檔）
 - `tools/cut.py`：去背（onnxruntime + isnet-general-use.onnx）
+- `tools/leaves.py`：葉材描邊、轉正（行 build.py 之前）
 - `tools/pack.mjs`：`node tools/pack.mjs` 重新產生 `data.js`
 
 加花：放 `品種-顏色.webp` 入 `tools/img`，行 `pack.mjs`，再喺 `FLOWERS` 加一行。
