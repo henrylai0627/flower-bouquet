@@ -6,7 +6,38 @@
 // h:配材每枝嘅高度(畫布單位)，多過一個即係一枝有幾串；stack:沿枝向下排，唔係散開
 const FLOWERS = [
   {id:"rose",name:"玫瑰",group:"主花",size:7,colors:[["red","紅","#b3142b","red"],["burgundy","酒紅","#6b1024","red"],["hotpink","桃紅","#d62f74","pink"],["pink","粉紅","#ea86a8","pink"],["blush","淺粉","#f6cdd4","pink"],["lilac","粉紫","#cf87c6","purple",1],["purple","深紫","#7a3f93","purple"],["blue","藍","#4a72c4","blue"],["white","白","#f3ece0","white"],["champagne","香檳","#ecc9a4","peach"],["latte","奶茶","#c9a08a","peach"],["peach","蜜桃","#f5ae8a","peach"],["coral","珊瑚","#f0705e","orange"],["orange","橙","#ee7a3c","orange"],["yellow","黃","#f4cd4a","yellow"],["green","淺綠","#c3d19a","green"]]},
-  {id:"gardenrose",name:"庭園玫瑰",group:"主花",size:9.5,colors:[["pink","粉紅","#d9517b","pink",1],["blush","淺粉","#f6cfd3","pink"],["red","紅","#b01c34","red"],["white","白","#f4ebe2","white"],["peach","蜜桃","#f4b691","peach"],["yellow","黃","#f3cf62","yellow"],["lilac","粉紫","#c79ad0","purple"]]},
+  {id:"gardenrose",name:"庭園玫瑰",group:"主花",size:9.5,colors:[ // 第 6 項係品種名，相係該品種嘅真花
+    ["claire","白","#adaaa3","white",1,"Claire Austin"],
+    ["mimi","白綠粉芯","#a79d91","white",1,"Mimi Eden"],
+    ["heritage","淺粉","#cdb8bb","pink",1,"Heritage"],
+    ["eden","粉紅奶白邊","#d6a6c2","pink",1,"Eden (Pierre de Ronsard)"],
+    ["sweden","嫩粉","#c2929a","pink",1,"Queen of Sweden"],
+    ["olivia","粉紅","#b98aba","pink",1,"Olivia Rose Austin"],
+    ["baronesse","深粉","#dc5d8c","pink",1,"Baronesse"],
+    ["alexandra","玫瑰粉","#d0456e","pink",1,"Alexandra of Kent"],
+    ["boscobel","珊瑚粉","#c84161","pink",1,"Boscobel"],
+    ["evelyn","杏粉","#d9b6a2","peach",1,"Evelyn"],
+    ["abraham","杏粉橙","#9c494d","peach",1,"Abraham Darby"],
+    ["drums","奶茶杏紫邊","#ccad97","peach",1,"Distant Drums"],
+    ["caramel","奶油杏粉芯","#d6bd98","peach",1,"Caramel Antike"],
+    ["jude","奶油黃","#bbad72","peach",1,"Jude the Obscure"],
+    ["koko","奶茶","#db9c70","peach",1,"Koko Loko"],
+    ["julia","焦糖","#c28147","orange",1,"Julia's Rose"],
+    ["romantic","磚橙粉","#a4392d","orange",1,"Romantic Antike"],
+    ["augusta","橙粉","#e27e64","orange",1,"Augusta Luise"],
+    ["margareta","杏橙","#db9d49","orange",1,"Crown Princess Margareta"],
+    ["shalott","橙","#c7732d","orange",1,"Lady of Shalott"],
+    ["pat","銅橙","#c77535","orange",1,"Pat Austin"],
+    ["golden","金黃","#f2b23e","yellow",1,"Golden Celebration"],
+    ["graham","黃","#c39329","yellow",1,"Graham Thomas"],
+    ["dijon","芥末黃","#a27e3c","yellow",1,"Honey Dijon"],
+    ["piano","紅","#cd0b3c","red",1,"Piano"],
+    ["rededen","桃紅紅","#c6173a","red",1,"Red Eden"],
+    ["darcey","玫紅","#c9024e","red",1,"Darcey Bussell"],
+    ["falstaff","深玫紅","#a50435","red",1,"Falstaff"],
+    ["munstead","深酒紅","#550614","red",1,"Munstead Wood"],
+    ["novalis","粉紫","#b99cae","purple",1,"Novalis"],
+    ["pink","粉紅","#d9517b","pink",1],["blush","淺粉","#f6cfd3","pink"],["red","紅","#b01c34","red"],["white","白","#f4ebe2","white"],["peach","蜜桃","#f4b691","peach"],["yellow","黃","#f3cf62","yellow"],["lilac","粉紫","#c79ad0","purple"]]},
   {id:"peony",name:"牡丹",group:"主花",size:12,up:1,colors:[["pink","桃紅","#c02a72","pink",1],["blush","淺粉","#f4bccb","pink"],["white","白","#f5ece6","white"],["coral","珊瑚","#f0806f","orange"]]},
   {id:"hydrangea",name:"繡球",group:"主花",size:15,colors:[["blue","藍","#5674c9","blue",1],["pink","粉紅","#e79ab8","pink"],["white","白","#eef0e6","white"],["purple","紫","#9a76c0","purple"],["green","綠","#bccb8c","green"]]},
   {id:"sunflower",name:"向日葵",group:"主花",size:13,colors:[["yellow","黃","#eab414","yellow",1]]},
@@ -64,7 +95,7 @@ const FLOWERS = [
 ];
 const F = Object.fromEntries(FLOWERS.map(f => [f.id, f]));
 const color = (id, c) => F[id].colors.find(x => x[0] === c);
-const label = (id, c) => color(id, c)[1] + (/[色邊]$/.test(color(id, c)[1]) ? "" : "色") + F[id].name;
+const label = (id, c) => { const x = color(id, c); return x[5] ? `${F[id].name} ${x[5]}` : x[1] + (/[色邊芯]$/.test(x[1]) ? "" : "色") + F[id].name; };
 
 const PAPERS = [["kraft","牛皮啡","#c49a6c"],["white","米白","#f3efe6"],["pink","粉紅","#eec4cb"],["sage","灰綠","#a9b8a6"],["blue","霧藍","#adc0d0"],["lilac","淺紫","#cbbcd8"],["black","黑","#2c2c2f"],["cream","奶茶","#dcc7b0"],["wine","酒紅","#7c2436"],["forest","墨綠","#37543f"],["navy","藏青","#2e3c5a"],["yellow","鵝黃","#f0dc9a"],["peach","蜜桃","#f2c3a4"],["none","唔包",""]];
 const PMATS = [["matte","霧面紙"],["kraft","牛皮紙紋"],["tissue","雪梨紙"],["crepe","皺紋紙"],["pearl","珠光紙"],["cello","玻璃紙"],["mesh","網紗"],["news","英文報紙"],["stripe","條紋"],["dots","波點"],["gingham","格仔"]];
@@ -73,13 +104,14 @@ const RSTYLES = [["classic","蝴蝶結"],["double","雙層花結"],["long","長�
 const RIBBONS = [["white","白","#f8f5ee"],["champagne","香檳","#dcc19a"],["pink","粉紅","#dd8ba0"],["red","酒紅","#8d1f36"],["green","墨綠","#2f5a45"],["blue","灰藍","#6b8bab"],["black","黑","#26262a"],["gold","金","#c79a3c"],["blush","淺粉","#f0c9cc"],["lilac","粉紫","#b79ad0"],["orange","橙","#dd7a3c"],["navy","藏青","#27385f"],["natural","原麻","#b8935a"],["none","唔要",""]];
 
 const RECIPES = [
+  ["英式花園","Queen of Sweden、Boscobel 配 Claire Austin",{"gardenrose-sweden":3,"gardenrose-boscobel":2,"gardenrose-claire":3,"gardenrose-abraham":2,"waxflower-pink":3,"eucalyptus-green":4},"cream","blush",{pmat:"tissue",rmat:"organza"}],
   ["新年銀柳","銀柳、劍蘭、菊花，擺年花啱",{"willow-silver":4,"gladiolus-red":3,"mum-yellow":4,"lily-orange":3,"salal-green":3},"wine","gold",{pmat:"pearl"}],
   ["橄欖小麥","白玫瑰襯橄欖葉同小麥，自然啲",{"rose-white":5,"lisianthus-champagne":4,"wheat-gold":4,"olive-green":5,"craspedia-yellow":3},"cream","natural",{pmat:"tissue",rmat:"jute"}],
   ["花墟報紙束","劍蘭、百合配英文報紙同麻繩",{"gladiolus-white":3,"lily-pink":3,"stock-purple":3,"gomphrena-purple":4,"fern-green":4},"white","natural",{pmat:"news",rmat:"jute"}],
   ["熱帶島嶼","天堂鳥、紅掌，夠晒搶眼",{"strelitzia-orange":3,"anthurium-red":4,"leucospermum-orange":3,"craspedia-yellow":5,"ruscus-green":4,"fern-green":2},"forest","gold",{pmat:"matte",rmat:"rib"}],
   ["韓系輕紗","淺粉配網紗同雪紗大蝴蝶結",{"rose-blush":5,"lisianthus-white":4,"scabiosa-pink":3,"stock-white":2,"waxflower-pink":3,"dusty-silver":3},"pink","blush",{pmat:"mesh",rmat:"organza",rstyle:"double"}],
   ["冬日棉花","棉花、兔尾草、火龍珠",{"cotton-white":5,"rose-burgundy":4,"lagurus-cream":5,"hypericum-red":5,"eucalyptus-green":4},"kraft","red",{pmat:"kraft",rmat:"velvet"}],
-  ["溫柔粉白","粉紅配白，最穩陣",{"gardenrose-pink":3,"rose-white":5,"ranunculus-pink":4,"gypsophila-white":4,"eucalyptus-green":3},"white","pink"],
+  ["溫柔粉白","粉紅配白，最穩陣",{"gardenrose-olivia":3,"rose-white":5,"ranunculus-pink":4,"gypsophila-white":4,"eucalyptus-green":3},"white","pink"],
   ["香檳日落","蜜桃、香檳同珊瑚色",{"dahlia-peach":2,"rose-champagne":5,"peony-coral":2,"ranunculus-orange":4,"eucalyptus-green":4},"kraft","champagne"],
   ["藍白清新","藍繡球做主角",{"hydrangea-blue":2,"rose-white":5,"anemone-white":3,"gypsophila-white":3,"eucalyptus-green":3},"blue","white"],
   ["經典紅玫瑰","一打紅玫瑰加滿天星",{"rose-red":12,"gypsophila-white":5},"black","red"],
@@ -91,14 +123,14 @@ const RECIPES = [
 /* 每個主色系：[配搭名, 原因, 花材...] */
 const PAIRS = {
   red:[["紅配白","白色令紅色更鮮明",["rose-white",3],["gypsophila-white",3]],["深淺紅","酒紅加層次，成束更有深度",["dahlia-burgundy",2],["ranunculus-red",3]],["紅配粉","同色系，浪漫啲",["ranunculus-pink",3],["carnation-pink",2]]],
-  pink:[["粉配白","乾淨柔和，好難襯錯",["rose-white",3],["gypsophila-white",3]],["粉配粉紫","相近色，過渡自然",["rose-lilac",3],["anemone-purple",2]],["粉配蜜桃","暖色粉，似夕陽",["gardenrose-peach",2],["rose-champagne",3]]],
+  pink:[["粉配白","乾淨柔和，好難襯錯",["rose-white",3],["gypsophila-white",3]],["粉配粉紫","相近色，過渡自然",["rose-lilac",3],["anemone-purple",2]],["粉配蜜桃","暖色粉，似夕陽",["gardenrose-evelyn",2],["rose-champagne",3]]],
   orange:[["橙配香檳","降低飽和度，冇咁搶眼",["rose-champagne",3],["dahlia-peach",2]],["橙配黃","活潑夏日感",["ranunculus-yellow",3],["gerbera-yellow",2]],["橙配藍","對比色，好搶眼",["hydrangea-blue",1],["eucalyptus-green",2]]],
   yellow:[["黃配白","清爽，似春天",["tulip-white",3],["gypsophila-white",3]],["黃配橙","同屬暖色，有精神",["gerbera-orange",2],["ranunculus-orange",3]],["黃配紫","對比色，兩邊都會更鮮",["tulip-purple",3],["anemone-purple",2]]],
-  peach:[["蜜桃配白","低調優雅",["gardenrose-white",2],["rose-white",3]],["蜜桃配珊瑚","同色系加深一級",["peony-coral",2],["ranunculus-orange",2]],["蜜桃配粉紫","有少少復古感",["rose-lilac",3],["eucalyptus-green",2]]],
-  purple:[["紫配白","白色幫紫色提亮",["rose-white",3],["gypsophila-white",3]],["紫配粉","柔和嘅相近色",["ranunculus-pink",3],["gardenrose-pink",2]],["紫配黃","對比色，好醒目",["ranunculus-yellow",3],["rose-yellow",2]]],
-  blue:[["藍配白","清新，做新娘花都啱",["rose-white",4],["anemone-white",2]],["藍配紫","冷色過渡",["tulip-purple",3],["rose-lilac",2]],["藍配蜜桃","一冷一暖，好平衡",["gardenrose-peach",2],["rose-champagne",3]]],
+  peach:[["蜜桃配白","低調優雅",["gardenrose-claire",2],["rose-white",3]],["蜜桃配珊瑚","同色系加深一級",["peony-coral",2],["ranunculus-orange",2]],["蜜桃配粉紫","有少少復古感",["rose-lilac",3],["eucalyptus-green",2]]],
+  purple:[["紫配白","白色幫紫色提亮",["rose-white",3],["gypsophila-white",3]],["紫配粉","柔和嘅相近色",["ranunculus-pink",3],["gardenrose-olivia",2]],["紫配黃","對比色，好醒目",["ranunculus-yellow",3],["rose-yellow",2]]],
+  blue:[["藍配白","清新，做新娘花都啱",["rose-white",4],["anemone-white",2]],["藍配紫","冷色過渡",["tulip-purple",3],["rose-lilac",2]],["藍配蜜桃","一冷一暖，好平衡",["gardenrose-evelyn",2],["rose-champagne",3]]],
   white:[["全白加綠","最簡潔，靠葉材做層次",["eucalyptus-green",3],["carnation-white",2]],["白配淺粉","加少少暖意",["peony-blush",2],["ranunculus-pink",3]],["白配藍","清爽冷色",["hydrangea-blue",1],["gypsophila-white",2]]],
-  green:[["綠配白","自然清新",["rose-white",4],["anemone-white",2]],["綠配粉","綠葉襯到粉色更嫩",["gardenrose-pink",2],["ranunculus-pink",3]],["綠配蜜桃","柔和戶外感",["dahlia-peach",2],["rose-champagne",3]]]
+  green:[["綠配白","自然清新",["rose-white",4],["anemone-white",2]],["綠配粉","綠葉襯到粉色更嫩",["gardenrose-olivia",2],["ranunculus-pink",3]],["綠配蜜桃","柔和戶外感",["dahlia-peach",2],["rose-champagne",3]]]
 };
 
 /* ---------- 狀態 ---------- */
@@ -295,7 +327,10 @@ function scene(g, mark) {
   const w = span(), p = PAPERS.find(x => x[0] === S.paper)[2], rb = S.ribbon !== "none" && S.ribbon, any = S.items.length;
   if (any) {
     g.save(); g.filter = "none"; const sh = g.createRadialGradient(500, 1190, 10, 500, 1190, 260); sh.addColorStop(0, "#27352d38"); sh.addColorStop(1, "#27352d00"); g.scale(1, .16); g.translate(0, 6250); g.fillStyle = sh; g.fillRect(200, 900, 600, 600); g.restore();
-    stems(g, true); if (p) backPaper(g, w, p); stems(g, false);
+    stems(g, true);
+    if (p) { // 伸出紙角嘅葉材畫喺包裝紙後面，唔會有齊口切痕
+      g.save(); g.beginPath(); g.rect(-200, 490, 1400, 800); g.clip(); for (const it of S.items) if (isFill(it)) drawFill(g, it); g.restore(); backPaper(g, w, p);
+    } stems(g, false);
     // 有包裝紙時，葉材唔可以喺紙角下面穿出嚟
     const mask = new Path2D(); mask.rect(-200, -200, 1400, 690); mask.moveTo(500 - w - 78, 490); mask.lineTo(500 + w + 78, 490); mask.lineTo(BIND.x, BIND.y); mask.closePath();
     for (const it of S.items) if (isFill(it)) { g.save(); if (p) g.clip(mask); drawFill(g, it); g.restore(); } else drawHead(g, it);
@@ -372,6 +407,9 @@ const CATS = ["主花", "襯花", "點綴", "葉材"], COLS = 4; // COLS 要同 
 let cat = CATS[0], openF = {"主花": "rose"}, credits;
 for (const f of FLOWERS) picked[f.id] = f.colors[0][0];
 const stepper = (k, n) => { const t = label(...k.split("-")); return `<div class="step" data-k="${k}"><button type="button" data-d="-1" aria-label="減一枝${t}" ${n ? "" : "disabled"}>−</button><output>${n}</output><button type="button" data-d="1" class="plus" aria-label="加一枝${t}">+</button></div>`; };
+const num = n => n ? `<em>${n}</em>` : "";
+const kindsOf = (q, x, c) => q.colors.some(y => y[5]) ? `<div class="kinds">${q.colors.filter(y => y[5]).map(y => `<button type="button" data-c="${y[0]}" aria-pressed="${y === x}" aria-label="${y[5]}，${y[1]}"><img alt="" src="${src(q.id + "-" + y[0])}"><span lang="en">${y[5]}</span>${num(c[q.id + "-" + y[0]])}</button>`).join("")}</div><p class="note">其他顏色（冇指定品種）</p>` : "";
+const swatches = (q, x, c) => { const L = q.colors.filter(y => !y[5]); return q.colors.length > 1 ? `<div class="sw">${L.map(y => `<button type="button" data-c="${y[0]}" aria-pressed="${y === x}" aria-label="${y[1]}色" title="${y[1]}"><i style="background:${y[2]}"></i>${num(c[q.id + "-" + y[0]])}</button>`).join("")}</div>` : ""; };
 function pageFlowers() {
   const p = $("p-flowers"), c = counts(), total = S.items.length, at = document.activeElement, foc = p.contains(at) && ["s", "f", "c", "d"].map(x => at.dataset[x] && `[data-${x}="${at.dataset[x]}"]`).find(Boolean), fk = at?.closest?.("[data-k]")?.dataset.k;
   const sum = id => S.items.reduce((a, i) => a + (i.f === id), 0);
@@ -385,7 +423,7 @@ function pageFlowers() {
       const n = sum(f.id); grid.append(el(`<button type="button" class="tile" data-f="${f.id}" aria-expanded="${i === o}"><img alt="" src="${src(f.id + "-" + picked[f.id])}"><span>${f.name}</span>${n ? `<em aria-label="已揀 ${n} 枝">${n}</em>` : ""}</button>`));
       if (o >= 0 && i === Math.min(L.length - 1, (Math.floor(o / COLS) + 1) * COLS - 1)) { // 詳情展開喺嗰行下面
         const q = L[o], x = color(q.id, picked[q.id]), k = q.id + "-" + x[0];
-        grid.append(el(`<div class="detail" style="--at:${o % COLS}"><div class="flower-head"><b>${q.name}<small>${x[1]}${x[4] ? "・原相顏色" : "・調色"}</small></b>${stepper(k, c[k] || 0)}</div>${q.colors.length > 1 ? `<div class="sw">${q.colors.map(y => `<button type="button" data-c="${y[0]}" aria-pressed="${y === x}" aria-label="${y[1]}色" title="${y[1]}"><i style="background:${y[2]}"></i>${c[q.id + "-" + y[0]] ? `<em>${c[q.id + "-" + y[0]]}</em>` : ""}</button>`).join("")}</div>` : ""}</div>`));
+        grid.append(el(`<div class="detail" style="--at:${o % COLS}"><div class="flower-head"><b>${q.name}<small>${x[5] ? `<span lang="en">${x[5]}</span>・${x[1]}` : x[1] + (x[4] ? "・原相顏色" : "・調色")}</small></b>${stepper(k, c[k] || 0)}</div>${kindsOf(q, x, c)}${swatches(q, x, c)}</div>`));
       }
     }); p.append(grid);
   }
@@ -452,7 +490,7 @@ function poster() { // 圖片連花材清單，去花店可以直接俾人睇
   const L = listOf(), rows = Math.ceil(L.length / 2), h = H + 120 + rows * 46 + 60, c = document.createElement("canvas"); c.width = 1200; c.height = h * 1.2; const g = c.getContext("2d"); g.scale(1.2, 1.2);
   const b = g.createRadialGradient(500, 480, 50, 500, 480, 850); b.addColorStop(0, "#f3f6f3"); b.addColorStop(1, "#dfe6e1"); g.fillStyle = b; g.fillRect(0, 0, W, H); g.fillStyle = "#fff"; g.fillRect(0, H, W, h); scene(g);
   const ff = '"PingFang HK","Microsoft JhengHei","Noto Sans HK",sans-serif'; g.fillStyle = "#24483a"; g.font = `700 32px ${ff}`; g.fillText("花材清單", 60, H + 62); g.fillStyle = "#1b2a23"; g.font = `25px ${ff}`;
-  L.forEach(([a, n], i) => g.fillText(`${a} × ${n}`, 60 + (i % 2) * 450, H + 115 + (i >> 1) * 46)); g.fillStyle = "#5b6b63"; g.font = `22px ${ff}`; g.fillText(`包裝紙：${paperText()}　絲帶：${ribbonText()}`, 60, H + 115 + rows * 46 + 6);
+  L.forEach(([a, n], i) => g.fillText(`${a} × ${n}`, 60 + (i % 2) * 450, H + 115 + (i >> 1) * 46, 430)); g.fillStyle = "#5b6b63"; g.font = `22px ${ff}`; g.fillText(`包裝紙：${paperText()}　絲帶：${ribbonText()}`, 60, H + 115 + rows * 46 + 6);
   g.font = `13px ${ff}`; g.fillText("相片：Wikimedia Commons (CC BY / CC BY-SA)，作者見 app 內版權頁", 60, h - 14);
   return new Promise(r => c.toBlob(r, "image/png"));
 }
