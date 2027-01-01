@@ -36,31 +36,31 @@ const FLOWERS = [
   {id:"hyacinth",name:"風信子",group:"襯花",size:12,up:1,colors:[["blue","藍","#2a35cf","blue",1],["pink","粉紅","#eb8db2","pink"],["white","白","#f1f0f2","white"],["purple","紫","#8455b4","purple"]]},
   {id:"celosia",name:"雞冠花",group:"襯花",size:8.5,up:1,colors:[["red","紅","#b5122a","red",1],["pink","桃紅","#d94b8a","pink"],["yellow","黃","#e9b534","yellow"],["orange","橙","#e8703a","orange"]]},
   {id:"scabiosa",name:"松蟲草",group:"襯花",size:6,colors:[["blue","藍紫","#7a68d0","purple",1],["white","白","#f2f0f3","white"],["pink","粉紅","#e99fbd","pink"]]},
-  {id:"statice",name:"星辰花",group:"配材",size:8,up:1,colors:[["white","淺紫白","#cfcbdc","white",1],["purple","紫","#7d5bbd","purple"],["pink","粉紅","#e18db4","pink"],["yellow","黃","#ecc94b","yellow"]]},
-  {id:"gypsophila",name:"滿天星",group:"配材",filler:1,h:[370,320,300],colors:[["white","白","#f7f7f2","white",1]]},
-  {id:"eucalyptus",name:"尤加利葉",group:"配材",filler:1,h:[520],colors:[["green","灰綠","#8fa398","green",1]]},
-  {id:"craspedia",name:"金槌花",group:"配材",size:3.6,colors:[["yellow","黃","#e0ac05","yellow",1]]},
-  {id:"gomphrena",name:"千日紅",group:"配材",size:5.5,up:1,colors:[["purple","紫紅","#b524b8","purple",1],["pink","粉紅","#ee9cbc","pink"],["white","白","#f3eeea","white"]]},
-  {id:"cotton",name:"棉花",group:"配材",size:6.5,up:1,colors:[["white","白","#f7f3ee","white",1]]},
-  {id:"hypericum",name:"火龍珠",group:"配材",size:4.5,up:1,colors:[["red","紅","#cf2418","red",1]]},
-  {id:"lagurus",name:"兔尾草",group:"配材",size:6.5,up:1,colors:[["cream","米白","#dcd8a8","white",1],["pink","粉紅","#e2a3ad","pink"],["brown","啡","#b98a63","peach"]]},
-  {id:"leucadendron",name:"木百合",group:"配材",size:12,up:1,colors:[["orange","橙紅","#e2683a","orange",1]]},
-  {id:"waxflower",name:"蠟花",group:"配材",filler:1,h:[330],colors:[["purple","淺紫","#b06aa8","purple",1],["white","白","#f3eef0","white"],["pink","粉紅","#ee9dbb","pink"]]},
-  {id:"ammi",name:"蕾絲花",group:"配材",filler:1,h:[360,320,300],colors:[["white","白綠","#dfe6d8","white",1]]},
-  {id:"eryngium",name:"刺芹",group:"配材",filler:1,h:[430],colors:[["blue","藍灰","#6f83ad","blue",1]]},
-  {id:"astilbe",name:"泡盛草",group:"配材",filler:1,h:[300,260,250],colors:[["pink","粉紅","#cf6f92","pink",1],["white","白","#f2ebe2","white"],["red","酒紅","#a92742","red"]]},
-  {id:"fern",name:"高山羊齒",group:"配材",filler:1,h:[430],colors:[["green","綠","#4d9a48","green",1]]},
-  {id:"ruscus",name:"假葉樹",group:"配材",filler:1,h:[170,185,200],stack:1,colors:[["green","綠","#6f9f35","green",1]]},
-  {id:"ivy",name:"常春藤",group:"配材",filler:1,h:[480],colors:[["green","綠","#5d7a3c","green",1]]},
-  {id:"willow",name:"銀柳",group:"配材",filler:1,h:[690],tall:120,stem:"#4a3428",colors:[["silver","銀灰","#a9a6a4","white",1]]},
-  {id:"olive",name:"橄欖葉",group:"配材",filler:1,h:[380],colors:[["green","灰綠","#7c9a86","green",1]]},
-  {id:"monstera",name:"龜背葉",group:"配材",filler:1,h:[330],base:.72,colors:[["green","綠","#6f9a2e","green",1]]},
-  {id:"salal",name:"沙巴葉",group:"配材",filler:1,h:[300],colors:[["green","綠","#3f8f3f","green",1]]},
-  {id:"aspidistra",name:"一葉蘭",group:"配材",filler:1,h:[430],colors:[["green","綠白間","#55754a","green",1]]},
-  {id:"tea",name:"茶葉",group:"配材",filler:1,h:[230,230],stack:1,colors:[["green","嫩綠","#8bbf2a","green",1]]},
-  {id:"wheat",name:"小麥",group:"配材",filler:1,h:[215,200,190],stem:"#c4a060",colors:[["gold","麥金","#c98f45","yellow",1]]},
-  {id:"goldenrod",name:"一枝黃花",group:"配材",filler:1,h:[430],colors:[["yellow","黃","#d9b93a","yellow",1]]},
-  {id:"dusty",name:"銀葉菊",group:"配材",filler:1,h:[330,300,280],colors:[["silver","銀灰","#b9c4b8","green",1]]}
+  {id:"statice",name:"星辰花",group:"點綴",size:8,up:1,colors:[["white","淺紫白","#cfcbdc","white",1],["purple","紫","#7d5bbd","purple"],["pink","粉紅","#e18db4","pink"],["yellow","黃","#ecc94b","yellow"]]},
+  {id:"gypsophila",name:"滿天星",group:"點綴",filler:1,h:[370,320,300],colors:[["white","白","#f7f7f2","white",1]]},
+  {id:"eucalyptus",name:"尤加利葉",group:"葉材",filler:1,h:[520],colors:[["green","灰綠","#8fa398","green",1]]},
+  {id:"craspedia",name:"金槌花",group:"點綴",size:3.6,colors:[["yellow","黃","#e0ac05","yellow",1]]},
+  {id:"gomphrena",name:"千日紅",group:"點綴",size:5.5,up:1,colors:[["purple","紫紅","#b524b8","purple",1],["pink","粉紅","#ee9cbc","pink"],["white","白","#f3eeea","white"]]},
+  {id:"cotton",name:"棉花",group:"點綴",size:6.5,up:1,colors:[["white","白","#f7f3ee","white",1]]},
+  {id:"hypericum",name:"火龍珠",group:"點綴",size:4.5,up:1,colors:[["red","紅","#cf2418","red",1]]},
+  {id:"lagurus",name:"兔尾草",group:"點綴",size:6.5,up:1,colors:[["cream","米白","#dcd8a8","white",1],["pink","粉紅","#e2a3ad","pink"],["brown","啡","#b98a63","peach"]]},
+  {id:"leucadendron",name:"木百合",group:"點綴",size:12,up:1,colors:[["orange","橙紅","#e2683a","orange",1]]},
+  {id:"waxflower",name:"蠟花",group:"點綴",filler:1,h:[330],colors:[["purple","淺紫","#b06aa8","purple",1],["white","白","#f3eef0","white"],["pink","粉紅","#ee9dbb","pink"]]},
+  {id:"ammi",name:"蕾絲花",group:"點綴",filler:1,h:[360,320,300],colors:[["white","白綠","#dfe6d8","white",1]]},
+  {id:"eryngium",name:"刺芹",group:"點綴",filler:1,h:[430],colors:[["blue","藍灰","#6f83ad","blue",1]]},
+  {id:"astilbe",name:"泡盛草",group:"點綴",filler:1,h:[300,260,250],colors:[["pink","粉紅","#cf6f92","pink",1],["white","白","#f2ebe2","white"],["red","酒紅","#a92742","red"]]},
+  {id:"fern",name:"高山羊齒",group:"葉材",filler:1,h:[430],colors:[["green","綠","#4d9a48","green",1]]},
+  {id:"ruscus",name:"假葉樹",group:"葉材",filler:1,h:[170,185,200],stack:1,colors:[["green","綠","#6f9f35","green",1]]},
+  {id:"ivy",name:"常春藤",group:"葉材",filler:1,h:[480],colors:[["green","綠","#5d7a3c","green",1]]},
+  {id:"willow",name:"銀柳",group:"點綴",filler:1,h:[690],tall:120,stem:"#4a3428",colors:[["silver","銀灰","#a9a6a4","white",1]]},
+  {id:"olive",name:"橄欖葉",group:"葉材",filler:1,h:[380],colors:[["green","灰綠","#7c9a86","green",1]]},
+  {id:"monstera",name:"龜背葉",group:"葉材",filler:1,h:[330],base:.72,colors:[["green","綠","#6f9a2e","green",1]]},
+  {id:"salal",name:"沙巴葉",group:"葉材",filler:1,h:[300],colors:[["green","綠","#3f8f3f","green",1]]},
+  {id:"aspidistra",name:"一葉蘭",group:"葉材",filler:1,h:[430],colors:[["green","綠白間","#55754a","green",1]]},
+  {id:"tea",name:"茶葉",group:"葉材",filler:1,h:[230,230],stack:1,colors:[["green","嫩綠","#8bbf2a","green",1]]},
+  {id:"wheat",name:"小麥",group:"點綴",filler:1,h:[215,200,190],stem:"#c4a060",colors:[["gold","麥金","#c98f45","yellow",1]]},
+  {id:"goldenrod",name:"一枝黃花",group:"點綴",filler:1,h:[430],colors:[["yellow","黃","#d9b93a","yellow",1]]},
+  {id:"dusty",name:"銀葉菊",group:"葉材",filler:1,h:[330,300,280],colors:[["silver","銀灰","#b9c4b8","green",1]]}
 ];
 const F = Object.fromEntries(FLOWERS.map(f => [f.id, f]));
 const color = (id, c) => F[id].colors.find(x => x[0] === c);
@@ -363,27 +363,41 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", 
 const src = k => window.FLOWER_IMG[k];
 let toastT; function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); }
 
-function pageFlowers() {
-  const p = $("p-flowers"), c = counts();
-  if (!p.children.length) {
-    p.append(el(`<p class="note">揀顏色，再撳加號。數字係該顏色嘅枝數。</p>`));
-    let g = "";
-    for (const f of FLOWERS) {
-      if (f.group !== g) p.append(el(`<h2>${g = f.group}</h2>`));
-      picked[f.id] = f.colors[0][0];
-      const d = el(`<div class="flower" data-f="${f.id}"><img alt=""><div class="flower-head"><b>${f.name}<small></small></b><div class="step"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div></div><div class="sw">${f.colors.map(x => `<button type="button" data-c="${x[0]}" aria-label="${x[1]}色" title="${x[1]}"><i style="background:${x[2]}"></i></button>`).join("")}</div></div>`);
-      d.onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.c) { picked[f.id] = b.dataset.c; pageFlowers(); } else b.dataset.d > 0 ? add(f.id + "-" + picked[f.id]) : remove(f.id + "-" + picked[f.id]); };
-      p.append(d);
-    }
-    p.append(el(`<details><summary>相片來源同版權</summary><p>花材相片嚟自 Wikimedia Commons，已去背、裁切；標示「調色」嘅顏色由真花相調出嚟，同實物可能有偏差。改過嘅相沿用原本嘅授權條款。</p><ul>${window.FLOWER_CREDITS.map(x => `<li><a target="_blank" rel="noopener" href="${esc(x.page)}">${esc(x.title)}</a>，${esc(x.author || "不詳")}，${x.licenseUrl ? `<a target="_blank" rel="noopener" href="${esc(x.licenseUrl)}">${esc(x.license)}</a>` : esc(x.license)}</li>`).join("")}</ul></details>`));
-  }
-  for (const f of FLOWERS) {
-    const d = p.querySelector(`[data-f=${f.id}]`), k = f.id + "-" + picked[f.id], x = color(f.id, picked[f.id]), n = c[k] || 0, im = d.querySelector("img"); if (im.dataset.k !== k) { im.src = src(k); im.dataset.k = k; }
-    d.querySelector("small").textContent = x[1] + (x[4] ? "・原相顏色" : "・調色"); d.querySelector("output").textContent = n;
-    const [m, a] = d.querySelectorAll(".step button"); m.disabled = !n; m.setAttribute("aria-label", "減一枝" + label(f.id, x[0])); a.setAttribute("aria-label", "加一枝" + label(f.id, x[0]));
-    d.querySelectorAll(".sw button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.c === x[0]); const q = c[f.id + "-" + b.dataset.c]; b.querySelector("em")?.remove(); if (q) b.append(el(`<em>${q}</em>`)); });
-  }
+/* 分段掣：揀花分類、包裝紙/絲帶 共用 */
+function seg(name, list, cur, pick) {
+  const d = el(`<div class="seg" role="group" aria-label="${name}">${list.map(([id, t, n]) => `<button type="button" data-s="${id}" aria-pressed="${id === cur}">${t}${n ? `<em>${n}</em>` : ""}</button>`).join("")}</div>`);
+  d.onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.s); }; return d;
 }
+const CATS = ["主花", "襯花", "點綴", "葉材"], COLS = 4; // COLS 要同 styles.css .grid 一致
+let cat = CATS[0], openF = {"主花": "rose"}, credits;
+for (const f of FLOWERS) picked[f.id] = f.colors[0][0];
+const stepper = (k, n) => { const t = label(...k.split("-")); return `<div class="step" data-k="${k}"><button type="button" data-d="-1" aria-label="減一枝${t}" ${n ? "" : "disabled"}>−</button><output>${n}</output><button type="button" data-d="1" class="plus" aria-label="加一枝${t}">+</button></div>`; };
+function pageFlowers() {
+  const p = $("p-flowers"), c = counts(), total = S.items.length, at = document.activeElement, foc = p.contains(at) && ["s", "f", "c", "d"].map(x => at.dataset[x] && `[data-${x}="${at.dataset[x]}"]`).find(Boolean), fk = at?.closest?.("[data-k]")?.dataset.k;
+  const sum = id => S.items.reduce((a, i) => a + (i.f === id), 0);
+  p.replaceChildren(seg("花材分類", [...CATS.map(x => [x, x]), ["picked", "已揀", total]], cat, x => { cat = x; pageFlowers(); p.scrollTop = 0; }));
+  if (cat === "picked") {
+    if (!total) p.append(el(`<p class="blank">未揀花。<br>喺上面揀個分類開始。</p>`));
+    else p.append(el(`<ul class="chosen">${FLOWERS.flatMap(f => f.colors.map(x => f.id + "-" + x[0])).filter(k => c[k]).map(k => `<li><img alt="" src="${src(k)}"><b>${label(...k.split("-"))}</b>${stepper(k, c[k])}</li>`).join("")}</ul>`));
+  } else {
+    const L = FLOWERS.filter(f => f.group === cat), o = L.findIndex(f => f.id === openF[cat]), grid = el(`<div class="grid"></div>`);
+    L.forEach((f, i) => {
+      const n = sum(f.id); grid.append(el(`<button type="button" class="tile" data-f="${f.id}" aria-expanded="${i === o}"><img alt="" src="${src(f.id + "-" + picked[f.id])}"><span>${f.name}</span>${n ? `<em aria-label="已揀 ${n} 枝">${n}</em>` : ""}</button>`));
+      if (o >= 0 && i === Math.min(L.length - 1, (Math.floor(o / COLS) + 1) * COLS - 1)) { // 詳情展開喺嗰行下面
+        const q = L[o], x = color(q.id, picked[q.id]), k = q.id + "-" + x[0];
+        grid.append(el(`<div class="detail" style="--at:${o % COLS}"><div class="flower-head"><b>${q.name}<small>${x[1]}${x[4] ? "・原相顏色" : "・調色"}</small></b>${stepper(k, c[k] || 0)}</div>${q.colors.length > 1 ? `<div class="sw">${q.colors.map(y => `<button type="button" data-c="${y[0]}" aria-pressed="${y === x}" aria-label="${y[1]}色" title="${y[1]}"><i style="background:${y[2]}"></i>${c[q.id + "-" + y[0]] ? `<em>${c[q.id + "-" + y[0]]}</em>` : ""}</button>`).join("")}</div>` : ""}</div>`));
+      }
+    }); p.append(grid);
+  }
+  p.append(credits ||= el(`<details><summary>相片來源同版權</summary><p>花材相片嚟自 Wikimedia Commons，已去背、裁切；標示「調色」嘅顏色由真花相調出嚟，同實物可能有偏差。改過嘅相沿用原本嘅授權條款。</p><ul>${window.FLOWER_CREDITS.map(x => `<li><a target="_blank" rel="noopener" href="${esc(x.page)}">${esc(x.title)}</a>，${esc(x.author || "不詳")}，${x.licenseUrl ? `<a target="_blank" rel="noopener" href="${esc(x.licenseUrl)}">${esc(x.license)}</a>` : esc(x.license)}</li>`).join("")}</ul></details>`));
+  if (foc) (p.querySelector(fk && foc.startsWith("[data-d") ? `[data-k="${fk}"] ${foc}:not(:disabled)` : foc) || p.querySelector(fk ? `[data-k="${fk}"] .plus` : ".seg [aria-pressed=true]"))?.focus({preventScroll: true});
+}
+$("p-flowers").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.d) { const k = b.parentElement.dataset.k; d.d > 0 ? add(k) : remove(k); }
+  else if (d.c) { picked[openF[cat]] = d.c; pageFlowers(); }
+  else if (d.f) { openF[cat] = openF[cat] === d.f ? "" : d.f; const c = counts(); if (!c[d.f + "-" + picked[d.f]]) picked[d.f] = F[d.f].colors.find(x => c[d.f + "-" + x[0]])?.[0] || picked[d.f]; pageFlowers(); $("p-flowers").querySelector(".detail")?.scrollIntoView({block: "nearest"}); }
+};
 function mainFamily() { // 用花頭面積計主色；白同綠唔當主色，除非得佢哋
   const o = {}; for (const i of S.items) if (!isFill(i)) { const g = color(i.f, i.c)[3]; o[g] = (o[g] || 0) + F[i.f].size ** 2 * (g === "white" || g === "green" ? .25 : 1); }
   return Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
@@ -404,11 +418,12 @@ const hexOf = (L, id, d) => L.find(x => x[0] === id)[2] || d;
 function paperChip(m) { const h = hexOf(PAPERS, S.paper, "#c49a6c"); return chip("p" + m + h, g => { // 用真正包花嗰段程式畫，揀到乜見到乜
   g.fillStyle = "#7f9a83"; g.fillRect(0, 0, 160, 120); const old = S.pmat; S.pmat = m; g.save(); g.scale(.8, .8); g.translate(-400, -780); sheet(g, [[380, 770], [620, 770], [620, 950], [380, 950]], h, 380, 770, 620, 950, .12, -.1); g.restore(); S.pmat = old; }); }
 const bowChip = (st, m) => { const h = hexOf(RIBBONS, S.ribbon, "#dcc19a"); return chip("r" + st + m + h, g => { g.fillStyle = "#e6ece8"; g.fillRect(0, 0, 160, 120); g.drawImage(tint(st, m, h, 160), 20, st === "simple" ? 5 : 0, 120, 120); }); };
+let wrapSec = "paper";
 function pageWrap() {
-  const p = $("p-wrap"), none = "repeating-linear-gradient(45deg,#fff 0 6px,#e4e9e6 6px 8px)"; p.replaceChildren();
+  const p = $("p-wrap"), none = "repeating-linear-gradient(45deg,#fff 0 6px,#e4e9e6 6px 8px)"; p.replaceChildren(seg("包裝", [["paper", "包裝紙"], ["ribbon", "絲帶"]], wrapSec, x => { wrapSec = x; pageWrap(); p.scrollTop = 0; p.querySelector(`[data-s=${x}]`).focus({preventScroll: true}); }));
   for (const [t, list, k, bg, base] of [
-    ["包裝紙材質", PMATS, "pmat", x => paperChip(x[0]), "paper"], ["包裝紙顏色", PAPERS, "paper", x => x[2] || none],
-    ["絲帶綁法", RSTYLES, "rstyle", x => bowChip(x[0], S.rmat), "ribbon"], ["絲帶材質", RMATS, "rmat", x => bowChip(S.rstyle, x[0]), "ribbon"], ["絲帶顏色", RIBBONS, "ribbon", x => x[2] || none]]) {
+    ["材質", PMATS, "pmat", x => paperChip(x[0]), "paper"], ["顏色", PAPERS, "paper", x => x[2] || none],
+    ["綁法", RSTYLES, "rstyle", x => bowChip(x[0], S.rmat), "ribbon"], ["材質", RMATS, "rmat", x => bowChip(S.rstyle, x[0]), "ribbon"], ["顏色", RIBBONS, "ribbon", x => x[2] || none]].filter(x => (x[4] || x[2]) === wrapSec)) {
     const off = base && S[base] === "none", d = el(`<div class="chips${base ? " pic" : ""}" data-k="${k}">${list.map(x => `<button type="button" data-v="${x[0]}" aria-pressed="${!off && S[k] === x[0]}"><i style="background:${bg(x)}"></i>${x[1]}</button>`).join("")}</div>`);
     d.onclick = e => { const b = e.target.closest("button"); if (!b) return; change(() => { S[k] = b.dataset.v; if (off) S[base] = blank()[base]; }); p.querySelector(`[data-k=${k}] [data-v="${b.dataset.v}"]`)?.focus({preventScroll: true}); }; p.append(el(`<h2>${t}</h2>`), d);
   }
