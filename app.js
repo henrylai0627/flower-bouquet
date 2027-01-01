@@ -7,6 +7,10 @@
 const FLOWERS = [
   {id:"rose",name:"玫瑰",group:"主花",size:7,colors:[["red","紅","#b3142b","red"],["burgundy","酒紅","#6b1024","red"],["hotpink","桃紅","#d62f74","pink"],["pink","粉紅","#ea86a8","pink"],["blush","淺粉","#f6cdd4","pink"],["lilac","粉紫","#cf87c6","purple",1],["purple","深紫","#7a3f93","purple"],["blue","藍","#4a72c4","blue"],["white","白","#f3ece0","white"],["champagne","香檳","#ecc9a4","peach"],["latte","奶茶","#c9a08a","peach"],["peach","蜜桃","#f5ae8a","peach"],["coral","珊瑚","#f0705e","orange"],["orange","橙","#ee7a3c","orange"],["yellow","黃","#f4cd4a","yellow"],["green","淺綠","#c3d19a","green"]]},
   {id:"gardenrose",name:"庭園玫瑰",group:"主花",size:9.5,colors:[ // 第 6 項係品種名，相係該品種嘅真花
+    ["juliet","蜜桃杏","#c89130","peach",1,"Juliet"],
+    ["patience","奶白","#cfc2af","white",1,"Patience"],
+    ["keira","淺粉","#d3bebe","pink",1,"Keira"],
+    ["miranda","粉紅","#d76b91","pink",1,"Miranda"],
     ["claire","白","#adaaa3","white",1,"Claire Austin"],
     ["mimi","白綠粉芯","#a79d91","white",1,"Mimi Eden"],
     ["heritage","淺粉","#cdb8bb","pink",1,"Heritage"],
@@ -104,6 +108,7 @@ const RSTYLES = [["classic","蝴蝶結"],["double","雙層花結"],["long","長�
 const RIBBONS = [["white","白","#f8f5ee"],["champagne","香檳","#dcc19a"],["pink","粉紅","#dd8ba0"],["red","酒紅","#8d1f36"],["green","墨綠","#2f5a45"],["blue","灰藍","#6b8bab"],["black","黑","#26262a"],["gold","金","#c79a3c"],["blush","淺粉","#f0c9cc"],["lilac","粉紫","#b79ad0"],["orange","橙","#dd7a3c"],["navy","藏青","#27385f"],["natural","原麻","#b8935a"],["none","唔要",""]];
 
 const RECIPES = [
+  ["Juliet 婚禮","Juliet、Patience 配 Keira 同尤加利",{"gardenrose-juliet":5,"gardenrose-patience":4,"gardenrose-keira":3,"waxflower-pink":3,"eucalyptus-green":4},"cream","champagne",{pmat:"tissue",rmat:"organza"}],
   ["英式花園","Queen of Sweden、Boscobel 配 Claire Austin",{"gardenrose-sweden":3,"gardenrose-boscobel":2,"gardenrose-claire":3,"gardenrose-abraham":2,"waxflower-pink":3,"eucalyptus-green":4},"cream","blush",{pmat:"tissue",rmat:"organza"}],
   ["新年銀柳","銀柳、劍蘭、菊花，擺年花啱",{"willow-silver":4,"gladiolus-red":3,"mum-yellow":4,"lily-orange":3,"salal-green":3},"wine","gold",{pmat:"pearl"}],
   ["橄欖小麥","白玫瑰襯橄欖葉同小麥，自然啲",{"rose-white":5,"lisianthus-champagne":4,"wheat-gold":4,"olive-green":5,"craspedia-yellow":3},"cream","natural",{pmat:"tissue",rmat:"jute"}],
@@ -427,7 +432,7 @@ function pageFlowers() {
       }
     }); p.append(grid);
   }
-  p.append(credits ||= el(`<details><summary>相片來源同版權</summary><p>花材相片嚟自 Wikimedia Commons，已去背、裁切；標示「調色」嘅顏色由真花相調出嚟，同實物可能有偏差。改過嘅相沿用原本嘅授權條款。</p><ul>${window.FLOWER_CREDITS.map(x => `<li><a target="_blank" rel="noopener" href="${esc(x.page)}">${esc(x.title)}</a>，${esc(x.author || "不詳")}，${x.licenseUrl ? `<a target="_blank" rel="noopener" href="${esc(x.licenseUrl)}">${esc(x.license)}</a>` : esc(x.license)}</li>`).join("")}</ul></details>`));
+  p.append(credits ||= el(`<details><summary>相片來源同版權</summary><p>花材相片嚟自 Wikimedia Commons 同 Flickr，標示 BY-NC 嘅相只限非商業用途。全部已去背、裁切；標示「調色」嘅顏色由真花相調出嚟，同實物可能有偏差。改過嘅相沿用原本嘅授權條款。</p><ul>${window.FLOWER_CREDITS.map(x => `<li><a target="_blank" rel="noopener" href="${esc(x.page)}">${esc(x.title)}</a>，${esc(x.author || "不詳")}，${x.licenseUrl ? `<a target="_blank" rel="noopener" href="${esc(x.licenseUrl)}">${esc(x.license)}</a>` : esc(x.license)}</li>`).join("")}</ul></details>`));
   if (foc) (p.querySelector(fk && foc.startsWith("[data-d") ? `[data-k="${fk}"] ${foc}:not(:disabled)` : foc) || p.querySelector(fk ? `[data-k="${fk}"] .plus` : ".seg [aria-pressed=true]"))?.focus({preventScroll: true});
 }
 $("p-flowers").onclick = e => {
@@ -491,7 +496,7 @@ function poster() { // 圖片連花材清單，去花店可以直接俾人睇
   const b = g.createRadialGradient(500, 480, 50, 500, 480, 850); b.addColorStop(0, "#f3f6f3"); b.addColorStop(1, "#dfe6e1"); g.fillStyle = b; g.fillRect(0, 0, W, H); g.fillStyle = "#fff"; g.fillRect(0, H, W, h); scene(g);
   const ff = '"PingFang HK","Microsoft JhengHei","Noto Sans HK",sans-serif'; g.fillStyle = "#24483a"; g.font = `700 32px ${ff}`; g.fillText("花材清單", 60, H + 62); g.fillStyle = "#1b2a23"; g.font = `25px ${ff}`;
   L.forEach(([a, n], i) => g.fillText(`${a} × ${n}`, 60 + (i % 2) * 450, H + 115 + (i >> 1) * 46, 430)); g.fillStyle = "#5b6b63"; g.font = `22px ${ff}`; g.fillText(`包裝紙：${paperText()}　絲帶：${ribbonText()}`, 60, H + 115 + rows * 46 + 6);
-  g.font = `13px ${ff}`; g.fillText("相片：Wikimedia Commons (CC BY / CC BY-SA)，作者見 app 內版權頁", 60, h - 14);
+  g.font = `13px ${ff}`; g.fillText("相片：Wikimedia Commons / Flickr (CC)，作者見 app 內版權頁", 60, h - 14);
   return new Promise(r => c.toBlob(r, "image/png"));
 }
 function refresh() { const n = S.items.length; $("count").textContent = n ? n + " 枝" : ""; $("loading").hidden = true; $("empty").hidden = !!n; $("undo").disabled = !past.length; $("shuffle").disabled = $("reset").disabled = !n; toolbar(); pageFlowers(); pageMatch(); pageWrap(); pageSave(); }
